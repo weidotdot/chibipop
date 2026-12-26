@@ -2838,6 +2838,7 @@ fn spawn_add_mapped_note(
             &anki.deck,
             &anki.model,
             &mapped,
+            &anki.field_map,
             None,
             anki.overwrite_duplicates,
             &expr,

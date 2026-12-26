@@ -1570,6 +1570,7 @@ pub fn search_add_to_anki(
     if let Some(s) = sentence.filter(|v| !v.is_empty()) {
         fields.insert("sentence".to_string(), s);
     }
+    let filled = anki::rows_with_values(&fields, &anki_cfg.field_map);
     let result = if edit_before_add || anki_cfg.edit_before_add {
         let preview = anki::preview_mapped_fields(&fields, &anki_cfg.field_map);
         let Some(mapped) = crate::ui::anki_editor::edit_fields_modal(&expression, &preview) else {
@@ -1580,6 +1581,7 @@ pub fn search_add_to_anki(
             &anki_cfg.deck,
             &anki_cfg.model,
             &mapped,
+            &filled,
             None,
             anki_cfg.overwrite_duplicates,
             &expression,
@@ -1590,7 +1592,7 @@ pub fn search_add_to_anki(
             &anki_cfg.deck,
             &anki_cfg.model,
             &fields,
-            &anki_cfg.field_map,
+            &filled,
             None,
             anki_cfg.overwrite_duplicates,
         )
@@ -1638,6 +1640,7 @@ pub fn write_edited_anki_card(
         &anki_cfg.deck,
         &anki_cfg.model,
         &fields,
+        &anki_cfg.field_map,
         None,
         anki_cfg.overwrite_duplicates,
         &expression,
